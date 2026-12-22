@@ -2,7 +2,7 @@
 (async()=>{const m=document.getElementById('m'),S='trip-share-key';let k=location.hash.slice(1),saved='';try{saved=localStorage.getItem(S)||''}catch(e){}
 if(!/^[\w-]{43}$/.test(k))k=saved;
 if(!k){m.textContent='받은 링크 전체를 그대로 눌러 열어 주세요.';return}
-try{const r=await fetch('guide.bin');if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());
+try{const r=await fetch('guide.bin?v=2aadd0bc0c');if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());
 let raw,html;try{raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))}catch(e){m.textContent='링크가 잘렸거나 바뀐 것 같아요. 받은 링크를 다시 눌러 주세요.';return}
 try{localStorage.setItem(S,k)}catch(e){}
 document.open();document.write(html);document.close()}catch(e){m.textContent='불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'}})();
